@@ -2,10 +2,10 @@ version: "1"
 kind: miner
 slug: olaelijah-weather-temperature
 protocol: generic
-name: City Temperature (Open-Meteo)
+name: City Temperature (Open-Meteo and MET Norway)
 description: >
   Returns the current air temperature in degrees Celsius for a city name
-  or latitude,longitude, using Open-Meteo.
+  or latitude,longitude, using Open-Meteo with MET Norway as a backup.
 
 base_url: https://weather-miner.onrender.com
 
