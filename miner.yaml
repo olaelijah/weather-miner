@@ -1,0 +1,56 @@
+version: "1"
+kind: miner
+slug: olaelijah-weather-temperature
+protocol: generic
+name: City Temperature (Open-Meteo)
+description: >
+  Returns the current air temperature in degrees Celsius for a city name
+  or latitude,longitude, using Open-Meteo.
+
+base_url: https://weather-miner.onrender.com
+
+auth:
+  type: none
+
+endpoints:
+  - path: /temperature
+    external_path: /temperature
+    method: GET
+    description: Current air temperature for a location.
+    intents: [WEATHER_CHECK_TEMPERATURE]
+    params:
+      query:
+        required:
+          - name: location
+            type: string
+            intents: ["*"]
+            description: City or place name, or latitude,longitude.
+            example: Ibadan
+
+input_schema:
+  type: object
+  required: [location]
+  properties:
+    location: { type: string }
+
+output_schema:
+  type: object
+  properties:
+    location: { type: string }
+    temperature_c: { type: number }
+    time_utc: { type: string }
+    source: { type: string }
+
+semantics:
+  signal_mapping:
+    label_field: temperature_c
+  supported_intents:
+    - WEATHER_CHECK_TEMPERATURE
+
+intent_mapping:
+  WEATHER_CHECK_TEMPERATURE:
+    endpoint: /temperature
+    input:
+      location: { from: location, how: "City or place name, or latitude,longitude." }
+    output:
+      temperature_c: { path: temperature_c }
