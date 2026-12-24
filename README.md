@@ -11,6 +11,6 @@ https://weather-miner.onrender.com/temperature?location=Ibadan
     uvicorn main:app --reload
 
 ## Data and limits
-- Data from Open-Meteo (free service, non-commercial use).
+- - Data from Open-Meteo, with MET Norway (api.met.no) as a backup.
 - An ambiguous city name may match the wrong place.
 - The free host may respond slowly after being idle.
